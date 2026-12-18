@@ -23,6 +23,10 @@ Old PC, no internet, no expert: Aaroh turns the computer a school already owns i
    ```
    Models are kept on **D:** on this laptop because C: is nearly full. Any folder works; Aaroh also looks in `models\`.
 
+> **Python 3.11 note.** `requirements.txt` pins `numpy==2.5.5`, which needs **Python 3.12 or newer**. On Python 3.11, install `numpy==2.4.6` instead (copy `requirements.txt`, change that one line, and `pip install -r` the copy). The rest of the pins work on 3.11. Python 3.14 is too new for some pinned packages; use 3.11 or 3.12.
+>
+> **No D: drive?** Pass a folder you do have, for example `--dir models` for the models, `--dir models\speech` for `download_speech.py` and `--dir models\search\e5-small` for `download_search.py`. Aaroh looks in those folders automatically.
+
 ## 2. Every day
 
 | To | Do |
@@ -113,4 +117,13 @@ Students open Aaroh and choose **Create account** (a username and password; no p
 ## Textbook knowledge (NCERT, offline)
 
 Put the NCERT PDFs in the `NCERT textbooks` folder inside `Vyom` (file names like `10th_Science.pdf`). Aaroh reads them once (about 30 minutes for Class 1 to 12) and then answers students with the most relevant textbook paragraphs, showing "From your NCERT textbook: Class 10 · Science · p. 19". Add or replace PDFs any time and press Admin → Settings → Textbook knowledge → **Update from the folder** (only new or changed books are read). The PDFs and the index stay on this computer and are never uploaded to GitHub.
+
+**Downloaded NCERT zips (one PDF per chapter).** The folder must hold **one PDF per book**, with no subfolders. Extract each book's zip into its own folder named class first (for example `10_Science`, `7_Maths`), put all those folders in one parent folder, then run:
+
+```
+.venv\Scripts\python scripts\merge_books.py "C:\path\to\parent-folder" --write "NCERT textbooks"
+.venv\Scripts\python scripts\build_textbooks.py
+```
+
+`merge_books.py` joins each book's chapters in order (front pages, chapters, appendices) into one PDF such as `10_Science.pdf` or `7_Maths_Part2.pdf`, and takes the class from NCERT's file code (a = Class 1 ... l = Class 12), so a book placed in the wrong folder is still filed under the right class. It skips English and Hindi: NCERT's Hindi PDFs use an old font whose text cannot be read, and English is not part of the textbook set. Edit `SKIP_SUBJECTS` at the top of the script to change that.
 
